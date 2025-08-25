@@ -44,11 +44,14 @@ class RnStagehistories(object):
     @staticmethod
     def convert_format_date(date: str) -> str:
         """
-        Convert to a date type.
+        Convert to a date type and add 3 hours.
         """
         for date_format in date_formats:
             with contextlib.suppress(ValueError):
-                return str(datetime.datetime.strptime(date, date_format).date())
+                parsed_date = datetime.datetime.strptime(date, date_format)
+                # Add 3 hours to the parsed date
+                date_with_3_hours = parsed_date + datetime.timedelta(hours=3)
+                return str(date_with_3_hours.date())
         return date
 
     @staticmethod
